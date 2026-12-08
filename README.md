@@ -284,10 +284,9 @@ Contributions are welcome from everyone, regardless of technical background.
 3. Implement your changes, keeping `README.md` in sync with the configuration.
 4. Open a pull request against `develop`; `master` only receives release merges.
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). The release workflow
-derives the next version from every commit since the latest stable tag: a breaking `!` bumps the major
-version, `feat:` bumps minor, and `fix:` or `perf:` bumps patch. Other commit types do not publish a release
-by themselves.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). Every merge or commit
+that reaches `master` publishes a release, whose version derives from every commit since the latest stable
+tag: a breaking `!` bumps the major version, `feat:` bumps minor, and any other commit bumps patch.
 
 CI checks the watcher with the Rust toolchain Ubuntu 26.04 packages, the same one the image builds with. Run
 its local equivalents, and build the image, before opening a pull request:
@@ -301,7 +300,7 @@ docker build -t muxly .
 
 ### For maintainers
 
-Landing a releasable Conventional Commit on `master` checks formatting, lints and builds the watcher, then
+Every merge or commit that reaches `master` checks formatting, lints and builds the watcher, then
 builds the image with provenance and an SBOM, pushes it to `ghcr.io/hidden-space-xyz/muxly:<version>`,
 promotes it to `latest` and creates the `vX.Y.Z` tag and GitHub release. No version is stored in the source.
 CodeQL scans `develop` and `master` independently and does not block releases. Dependencies are updated by
