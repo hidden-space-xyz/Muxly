@@ -10,7 +10,7 @@ log() {
     echo "[init] $*"
 }
 
-if [ "$(id -u)" -ne 0 ]; then
+if [[ "$(id -u)" -ne 0 ]]; then
     log "ERROR: the container must start as root; set PUID and PGID instead of changing its user."
     exit 1
 fi
@@ -18,11 +18,11 @@ fi
 umask 0022
 
 DRI_GIDS=""
-if [ -d /dev/dri ]; then
+if [[ -d /dev/dri ]]; then
     DRI_GIDS="$(find /dev/dri -type c -exec stat -c %g {} + | sort -un | grep -vxE "0|$PGID" | paste -sd, || true)"
 fi
 
-if [ -n "$DRI_GIDS" ]; then
+if [[ -n "$DRI_GIDS" ]]; then
     SETPRIV_GROUPS=(--groups "$DRI_GIDS")
 else
     SETPRIV_GROUPS=(--clear-groups)
@@ -41,7 +41,7 @@ find "$CONFIG_DIR" -xdev \( ! -uid "$PUID" -o ! -gid "$PGID" \) -exec chown "$PU
 log "CPU: $(awk -F': ' '/^model name/ {print $2; exit}' /proc/cpuinfo)"
 
 for dev in /dev/dri/renderD*; do
-    [ -e "$dev" ] || continue
+    [[ -e "$dev" ]] || continue
     if ! run_as_user test -r "$dev" -a -w "$dev"; then
         log "WARNING: $dev is not accessible by $PUID:$PGID, hardware encoding will not work on it."
     fi

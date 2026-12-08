@@ -13,7 +13,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update \
-    && apt-get install -y \
+    && apt-get install -y --no-install-recommends \
         autoconf automake build-essential cmake git libass-dev libbz2-dev libfontconfig-dev libfreetype-dev \
         libfribidi-dev libharfbuzz-dev libjansson-dev liblzma-dev libmp3lame-dev libnuma-dev libogg-dev libopus-dev \
         libsamplerate0-dev libspeex-dev libssl-dev libtheora-dev libtool libtool-bin libturbojpeg0-dev libvorbis-dev libvpx-dev \
@@ -25,11 +25,11 @@ RUN apt-get update \
 
 WORKDIR /src
 
-RUN curl -fsSL "$HANDBRAKE_URL" | tar -xj --strip-components=1
+RUN curl --proto '=https' --tlsv1.2 -fsSL "$HANDBRAKE_URL" | tar -xj --strip-components=1
 
 RUN CONFIGURE_FLAGS=(--prefix=/usr --disable-gtk --enable-x265 --enable-qsv --enable-nvenc --enable-nvdec --enable-vce) \
-    && if [ "$HANDBRAKE_ENABLE_FDK_AAC" = "1" ]; then CONFIGURE_FLAGS+=(--enable-fdk-aac); fi \
-    && if [ "$HANDBRAKE_ENABLE_LIBDOVI" = "1" ]; then CONFIGURE_FLAGS+=(--enable-libdovi); else CONFIGURE_FLAGS+=(--disable-libdovi); fi \
+    && if [[ "$HANDBRAKE_ENABLE_FDK_AAC" = "1" ]]; then CONFIGURE_FLAGS+=(--enable-fdk-aac); fi \
+    && if [[ "$HANDBRAKE_ENABLE_LIBDOVI" = "1" ]]; then CONFIGURE_FLAGS+=(--enable-libdovi); else CONFIGURE_FLAGS+=(--disable-libdovi); fi \
     && ./configure "${CONFIGURE_FLAGS[@]}" \
     && make -C build -j"$(nproc)" \
     && make -C build install DESTDIR=/out
