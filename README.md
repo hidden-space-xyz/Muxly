@@ -1,10 +1,10 @@
-<p align="center">
-  <img
-    width="100%"
-    alt="Muxly"
-    src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:ffb347,50:ff5e7e,100:8b5cf6&text=Muxly&fontColor=ffffff&fontSize=60&fontAlign=50&fontAlignY=40&animation=fadeIn"
-  />
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hidden-space-xyz/hidden-space-xyz/main/assets/dark/hero-muxly.svg" />
+    <img src="https://raw.githubusercontent.com/hidden-space-xyz/hidden-space-xyz/main/assets/light/hero-muxly.svg" width="100%" alt="Muxly. Drop a video in a folder and get it converted." />
+  </picture>
 </p>
+
 <p align="center">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
@@ -325,10 +325,9 @@ Muxly is released under the [GNU General Public License v3.0](LICENSE). You are 
 redistribute it, and any derivative work must carry the same license. HandBrake is distributed under the GNU
 General Public License v2.0.
 
-<p align="center">
-  <img
-    width="100%"
-    alt=""
-    src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=140&color=0:8b5cf6,50:ff5e7e,100:ffb347&animation=twinkling"
-  />
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hidden-space-xyz/hidden-space-xyz/main/assets/dark/tide-muxly.svg" />
+    <img src="https://raw.githubusercontent.com/hidden-space-xyz/hidden-space-xyz/main/assets/light/tide-muxly.svg" width="100%" alt="" />
+  </picture>
 </p>
