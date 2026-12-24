@@ -63,6 +63,7 @@ FROM ubuntu:26.04 AS runtime
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         intel-media-va-driver-non-free libmfx-gen1.2 \
         tini tzdata fonts-dejavu-core \
